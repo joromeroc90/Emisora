@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis emisoras</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 360px; margin: 20px auto; }
+    button { padding: 25px 0; font-size: 1.4em; border: none; border-radius: 12px; background: #888; color: white; cursor: pointer; }
+    button.activo { background: #2a7; }
+    #estado { margin-top: 16px; color: #555; }
+  </style>
+</head>
+<body>
+  <h2>Mis emisoras</h2>
+  <div class="grid" id="grid"></div>
+  <p id="estado">Ninguna emisora reproduciendo</p>
+  <audio id="audio" controls></audio>
+
+  <script>
+    const emisoras = [
+      { nombre: "Caracol Radio", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/CARACOL_RADIOAAC.aac" },
+      { nombre: "Emisora 2", url: "https://ejemplo.com/stream2.mp3" },
+      { nombre: "Emisora 3", url: "https://ejemplo.com/stream3.mp3" },
+      { nombre: "Emisora 4", url: "https://ejemplo.com/stream4.mp3" },
+      { nombre: "Emisora 5", url: "https://ejemplo.com/stream5.mp3" },
+      { nombre: "Emisora 6", url: "https://ejemplo.com/stream6.mp3" }
+    ];
+
+    const audio = document.getElementById("audio");
+    const grid = document.getElementById("grid");
+    const estado = document.getElementById("estado");
+    let activo = null;
+
+    emisoras.forEach((e, i) => {
+      const b = document.createElement("button");
+      b.textContent = i + 1;
+      b.title = e.nombre;
+      b.onclick = () => reproducir(i, b);
+      grid.appendChild(b);
+    });
+
+    function reproducir(i, boton) {
+      document.querySelectorAll("button").forEach(x => x.classList.remove("activo"));
+      if (activo === i) {
+        audio.pause();
+        activo = null;
+        estado.textContent = "Pausado";
+        return;
+      }
+      audio.src = emisoras[i].url;
+      audio.play().catch(() => { estado.textContent = "No se pudo reproducir esta emisora"; });
+      boton.classList.add("activo");
+      activo = i;
+      estado.textContent = "Reproduciendo: " + emisoras[i].nombre;
+    }
+  </script>
+</body>
+</html>
