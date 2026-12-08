@@ -21,7 +21,7 @@
   <script>
     const emisoras = [
       { nombre: "Caracol Radio", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/CARACOL_RADIOAAC.aac" },
-      { nombre: "Emisora 2", url: "https://ejemplo.com/stream2.mp3" },
+      { nombre: "La FM", url: "https://www.lafm.com.co/", sitio: true },
       { nombre: "Emisora 3", url: "https://ejemplo.com/stream3.mp3" },
       { nombre: "Emisora 4", url: "https://ejemplo.com/stream4.mp3" },
       { nombre: "Emisora 5", url: "https://ejemplo.com/stream5.mp3" },
@@ -43,6 +43,11 @@
 
     function reproducir(i, boton) {
       document.querySelectorAll("button").forEach(x => x.classList.remove("activo"));
+      if (emisoras[i].sitio) {
+        window.open(emisoras[i].url, "_blank", "noopener");
+        estado.textContent = "Abriendo: " + emisoras[i].nombre;
+        return;
+      }
       if (activo === i) {
         audio.pause();
         activo = null;
