@@ -6,9 +6,13 @@
   <title>Mis emisoras</title>
   <style>
     body { font-family: sans-serif; text-align: center; padding: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 360px; margin: 20px auto; }
-    button { padding: 25px 0; font-size: 1.4em; border: none; border-radius: 12px; background: #888; color: white; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 420px; margin: 20px auto; }
+    button { height: 110px; padding: 10px; border: none; border-radius: 12px; background: #f2f2f2; color: #333; cursor: pointer; box-shadow: 0 2px 7px #0002; transition: transform .15s, background .15s; }
+    button:hover { transform: translateY(-2px); }
     button.activo { background: #2a7; }
+    button.activo img { filter: brightness(0) invert(1); }
+    button img { display: block; width: 100%; height: 72px; object-fit: contain; margin: auto; }
+    button.sin-logo { font-size: .9em; font-weight: 600; color: #777; }
     #estado { margin-top: 16px; color: #555; }
   </style>
 </head>
@@ -20,9 +24,9 @@
 
   <script>
     const emisoras = [
-      { nombre: "Caracol Radio", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/CARACOL_RADIOAAC.aac" },
-      { nombre: "La FM", url: "https://mdstrm.com/audio/632c9b23d1dcd7027f32f7fe/icecast.audio" },
-      { nombre: "Emisora 3", url: "https://ejemplo.com/stream3.mp3" },
+      { nombre: "Caracol Radio", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/CARACOL_RADIOAAC.aac", logo: "https://cr00.epimg.net/iconos/v1.x/v1.0/promos/400x400_logo_radio.jpg" },
+      { nombre: "La FM", url: "https://mdstrm.com/audio/632c9b23d1dcd7027f32f7fe/icecast.audio", logo: "https://files.lafm.com.co/assets/public/nuevologolafm.png.webp" },
+      { nombre: "Blu Radio", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/BLU_RADIOAAC.aac", logo: "https://caracoltv.brightspotcdn.com/dims4/default/b549cc1/2147483647/strip/true/crop/44x44+0+0/resize/622x622!/format/webp/quality/75/?url=https%3A%2F%2Fcaracol-brightspot.s3.us-west-2.amazonaws.com%2Fd8%2Fba%2F2f4320784bfe8c03586592092f12%2Flogo-bluradio-dk-blanco-44.png" },
       { nombre: "Emisora 4", url: "https://ejemplo.com/stream4.mp3" },
       { nombre: "Emisora 5", url: "https://ejemplo.com/stream5.mp3" },
       { nombre: "Emisora 6", url: "https://ejemplo.com/stream6.mp3" }
@@ -35,7 +39,15 @@
 
     emisoras.forEach((e, i) => {
       const b = document.createElement("button");
-      b.textContent = i + 1;
+      if (e.logo) {
+        const img = document.createElement("img");
+        img.src = e.logo;
+        img.alt = e.nombre;
+        b.appendChild(img);
+      } else {
+        b.textContent = e.nombre;
+        b.classList.add("sin-logo");
+      }
       b.title = e.nombre;
       b.onclick = () => reproducir(i, b);
       grid.appendChild(b);
