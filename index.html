@@ -37,6 +37,10 @@
     const estado = document.getElementById("estado");
     let activo = null;
 
+    audio.addEventListener("error", () => {
+      estado.textContent = "La señal de La Joya no está disponible en este momento";
+    });
+
     emisoras.forEach((e, i) => {
       const b = document.createElement("button");
       if (e.logo) {
@@ -67,7 +71,11 @@
         return;
       }
       audio.src = emisoras[i].url;
-      audio.play().catch(() => { estado.textContent = "No se pudo reproducir esta emisora"; });
+      audio.play().catch(() => {
+        estado.textContent = i === 5
+          ? "La señal de La Joya no está disponible en este momento"
+          : "No se pudo reproducir esta emisora";
+      });
       boton.classList.add("activo");
       activo = i;
       estado.textContent = "Reproduciendo: " + emisoras[i].nombre;
