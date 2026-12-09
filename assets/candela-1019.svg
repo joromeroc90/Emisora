@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220">
+  <rect width="500" height="220" rx="28" fill="#103c8c"/>
+  <path d="M250 28c-34 40-58 63-58 100a58 58 0 0 0 116 0c0-23-14-52-58-100z" fill="#ffb000"/>
+  <path d="M250 71c-14 21-25 35-25 52a25 25 0 0 0 50 0c0-11-7-25-25-52z" fill="#f15a24"/>
+  <text x="250" y="167" text-anchor="middle" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="white">Candela</text>
+  <text x="250" y="198" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#ffb000">101.9 FM</text>
+</svg>
